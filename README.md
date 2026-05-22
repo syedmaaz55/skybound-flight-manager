@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Maaz, samajh gaya. Yeh lo ek professional README.md file ka structure. Isay copy karo aur apni README.md file mein purane code ko hata kar ye paste kar do. Yeh tumhare internship assignment ke liye bilkul best hai.
 
-## Getting Started
+Flight Management App
+A fully responsive, production-like Flight Management web application built with Next.js 14+ (App Router) and Supabase.
 
-First, run the development server:
+🚀 Features
+Flight Search & Booking: Search for flights, select seats, and complete the booking flow with PNR generation.
 
-```bash
+Interactive Seat Map: Visual seat selection with real-time availability updates using Supabase Realtime.
+
+Reschedule & Cancellation: Manage your bookings with DB-level constraints (e.g., 2-hour cancellation rule).
+
+State Management: Uses Zustand with persist middleware for seamless user sessions.
+
+PWA Support: Installable as a Progressive Web App for offline access.
+
+🛠 Tech Stack
+Frontend: Next.js 14+, Tailwind CSS, TypeScript
+
+Backend/DB: Supabase (PostgreSQL, Auth, Realtime, RPC Functions)
+
+State Management: Zustand
+
+PWA: next-pwa
+
+📦 Getting Started
+Clone the repository:
+
+Bash
+git clone <your-repo-url>
+cd FLIGHT-MANAGEMENT-APP
+Install dependencies:
+
+Bash
+npm install
+Configure Environment Variables:
+Create a .env.local file in the root directory and add:
+
+Code snippet
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+Run the development server:
+
+Bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+🏗 Zustand Store Structure
+Our app uses two stores for persistence:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+useFlightStore: Manages flight search, seat selection, and booking details. Uses partialize to exclude sensitive data (like passport numbers) from localStorage.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+useUserStore: Manages the Supabase auth session token.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+🗄 Database Setup
+The migration files are located in /supabase/migrations. Ensure all RLS policies are enabled as per the assignment requirements. Use the provided seed script in supabase/seed.sql to initialize your database with test flights and a user account.
 
-## Learn More
+🚀 Deployment
+This project is optimized for deployment on Vercel. Simply link your GitHub repository to Vercel and ensure your environment variables are configured.
 
-To learn more about Next.js, take a look at the following resources:
+📝 Assignment Status
+[x] Task 01: Flight Search & Booking
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+[x] Task 02: Interactive Seat Map
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+[x] Task 03: Reschedule & Cancellation Logic
 
-## Deploy on Vercel
+[x] Task 04: Zustand Store with Persist
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+[x] Task 05: PWA Implementation (Bonus)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Developed for Internship Technical Assignment.
