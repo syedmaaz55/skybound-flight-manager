@@ -2,9 +2,6 @@ import type { NextConfig } from "next";
 
 const withPWA = require("@ducanh2912/next-pwa").default({
   dest: "public",
-  fallbacks: {
-    document: "/offline.html",
-  },
   cacheOnFrontEndNav: true,
   aggressiveFrontEndNavCaching: true,
   reloadOnOnline: true,
@@ -15,7 +12,8 @@ const withPWA = require("@ducanh2912/next-pwa").default({
 });
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Yahan turbopack fix wala line add kar do
+  turbopack: {}, 
 };
 
 export default withPWA(nextConfig);
